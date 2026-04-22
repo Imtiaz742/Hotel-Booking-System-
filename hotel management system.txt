@@ -1,0 +1,135 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// Room Class
+class Room {
+    private int roomNumber;
+    private String type;
+    private boolean isBooked;
+
+    public Room(int roomNumber, String type) {
+        this.roomNumber = roomNumber;
+        this.type = type;
+        this.isBooked = false;
+    }
+
+    public int getRoomNumber() {
+        return roomNumber;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public boolean isBooked() {
+        return isBooked;
+    }
+
+    public void bookRoom() {
+        if (!isBooked) {
+            isBooked = true;
+            System.out.println("Room " + roomNumber + " booked successfully!");
+        } else {
+            System.out.println("Room already booked!");
+        }
+    }
+
+    public void showRoom() {
+        System.out.println("Room No: " + roomNumber +
+                " | Type: " + type +
+                " | Status: " + (isBooked ? "Booked" : "Available"));
+    }
+}
+
+// Customer Class
+class Customer {
+    private String name;
+    private int roomNumber;
+
+    public Customer(String name, int roomNumber) {
+        this.name = name;
+        this.roomNumber = roomNumber;
+    }
+
+    public void showCustomer() {
+        System.out.println("Customer Name: " + name +
+                " | Room No: " + roomNumber);
+    }
+}
+
+// Main System Class
+public class HotelBookingSystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Room> rooms = new ArrayList<>();
+        ArrayList<Customer> customers = new ArrayList<>();
+
+        // Sample Rooms
+        rooms.add(new Room(101, "Single"));
+        rooms.add(new Room(102, "Double"));
+        rooms.add(new Room(103, "Suite"));
+
+        int choice;
+
+        do {
+            System.out.println("\n===== HOTEL BOOKING SYSTEM =====");
+            System.out.println("1. Show Rooms");
+            System.out.println("2. Book Room");
+            System.out.println("3. Show Customers");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    for (Room r : rooms) {
+                        r.showRoom();
+                    }
+                    break;
+
+                case 2:
+                    System.out.print("Enter Room Number: ");
+                    int rno = sc.nextInt();
+                    sc.nextLine(); // clear buffer
+
+                    boolean found = false;
+
+                    for (Room r : rooms) {
+                        if (r.getRoomNumber() == rno) {
+                            found = true;
+                            if (!r.isBooked()) {
+                                System.out.print("Enter Customer Name: ");
+                                String name = sc.nextLine();
+
+                                r.bookRoom();
+                                customers.add(new Customer(name, rno));
+                            } else {
+                                System.out.println("Room already booked!");
+                            }
+                        }
+                    }
+
+                    if (!found) {
+                        System.out.println("Room not found!");
+                    }
+                    break;
+
+                case 3:
+                    for (Customer c : customers) {
+                        c.showCustomer();
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Thank you!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
